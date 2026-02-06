@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Viaje PEI → Buenos Aires</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 30px;
+      max-width: 720px;
+      margin: auto;
+    }
+    h1 { color: #111; }
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input {
+      padding: 8px;
+      width: 100%;
+      margin-top: 4px;
+      font-size: 15px;
+    }
+    button {
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 15px;
+      border: none;
+      border-radius: 6px;
+      width: 100%;
+      color: white;
+      background: #2563eb;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #059669;
+    }
+  </style>
+</head>
+<body>
+
+<h1>✈️ Viaje PEI → Buenos Aires</h1>
+<p>Comparador rápido con fechas</p>
+
+<div class="card">
+  <label>Fecha de ida</label>
+  <input type="date" id="departure" value="2026-07-10">
+
+  <label>Fecha de vuelta</label>
+  <input type="date" id="return" value="2026-07-25">
+</div>
+
+<div class="card">
+  <h2>✈️ Vuelos</h2>
+  <button onclick="openFlight('YYG')">Charlottetown (YYG)</button>
+  <button onclick="openFlight('YHZ')">Halifax (YHZ)</button>
+</div>
+
+<div class="card">
+  <h2>🏠 Airbnb</h2>
+  <button class="secondary" onclick="openAirbnb()">Ver Airbnb</button>
+</div>
+
+<script>
+  function openFlight(origin) {
+    const d = document.getElementById("departure").value;
+    const r = document.getElementById("return").value;
+    const url = `https://www.google.com/travel/flights?q=Flights%20from%20${origin}%20to%20EZE%20${d}%20${r}`;
+    window.open(url, "_blank");
+  }
+
+  function openAirbnb() {
+    const d = document.getElementById("departure").value;
+    const r = document.getElementById("return").value;
+    window.open(
+      `https://www.airbnb.ca/s/Buenos-Aires--Argentina/homes?checkin=${d}&checkout=${r}`,
+      "_blank"
+    );
+  }
+</script>
+
+</body>
+</html>
